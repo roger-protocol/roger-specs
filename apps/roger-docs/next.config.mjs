@@ -5,6 +5,8 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   output: 'export',
+  images: { unoptimized: true },
+  turbopack: {root: import.meta.dirname + "/../.."},
   reactStrictMode: true,
 };
 
