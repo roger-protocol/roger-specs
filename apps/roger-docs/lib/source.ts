@@ -3,7 +3,7 @@ import { loader } from 'fumadocs-core/source';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
 import { icons } from 'lucide-react';
 import { createElement } from 'react';
-import { openapiPlugin } from 'fumadocs-openapi/server';
+import { openapi } from './openapi';
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
@@ -14,7 +14,7 @@ export const source = loader({
   },
   baseUrl: docsRoute,
   source: docs.toFumadocsSource(),
-  plugins: [openapiPlugin()],
+  plugins: [openapi.loaderPlugin()],
 });
 
 export function getPageImage(page: (typeof source)['$inferPage']) {
