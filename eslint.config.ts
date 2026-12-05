@@ -4,13 +4,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   {
-    ignores: [
-      "dist/**",
-      "**/node_modules/**",
-      "apps/roger-docs/.next/**",
-      "apps/roger-docs/out/**",
-      "docs/api/(generated)/**",
-    ],
+    ignores: ["dist/**", "**/node_modules/**", "apps/**", "docs/api/(generated)/**"],
   },
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
