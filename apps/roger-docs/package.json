@@ -1,6 +1,7 @@
 {
   "name": "roger-docs",
   "version": "0.0.0",
+  "type": "module",
   "private": true,
   "scripts": {
     "build": "npm run types:check && next build",
