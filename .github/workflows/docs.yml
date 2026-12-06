@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Fumadocs now uses the lastUpdated plugin which relies on the local git history
 
       - name: Setup Node
         uses: actions/setup-node@v6
