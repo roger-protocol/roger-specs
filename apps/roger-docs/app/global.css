@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'fumadocs-ui/css/generated/spacious.css';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
@@ -12,15 +13,15 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-.protocol {
+html.protocol {
     --color-fd-primary: var(--protocol-color)
 }
 
-.api {
+html.api {
     --color-fd-primary: var(--api-color)
 }
 
-.contributing {
+html.contributing {
     --color-fd-primary: var(--contributing-color)
 }
 

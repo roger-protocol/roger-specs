@@ -1,30 +1,31 @@
 import { getSection, source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
 import { baseOptions } from '@/lib/layout.shared';
+import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
+import { CSSProperties } from 'react';
 
 export default async function Layout({ children, params }: LayoutProps<'/[[...slug]]'>) {
-  const { slug } = await params
-  const page = source.getPage(slug);
-  const themeClassName = getSection(page?.path ?? "protocol")
+
+  const tabs = getLayoutTabs(source.getPageTree(), {
+      transform(option, node) {
+        const meta = source.getNodeMeta(node);
+        if (!meta || !node.icon) return option;
+        const color = `var(--${getSection(meta.path)}-color, var(--color-fd-foreground))`;
+
+        return {
+          ...option,
+          icon: (
+            <div className="text-(--tab-color)" style={{ '--tab-color': color } as CSSProperties}>
+              {node.icon}
+            </div>
+          ),
+        };
+      },
+    });
 
   return (
-    <div className={themeClassName}>
-      <DocsLayout tree={source.getPageTree()} {...baseOptions()} tabs={{
-        transform(option, node) {
-          const meta = source.getNodeMeta(node)
-          if (!meta || !node.icon) return option;
-          const color = `var(--${getSection(meta.path)}-color, var(--color-fd-foreground))`;
-          return {
-            ...option,
-            icon: (
-              <div className="[&_svg]:size-full rounded-lg size-full text-(--tab-color) max-md:bg-(--tab-color)/10 max-md:border max-md:p-1.5"  style={{ "--tab-color": color } as object}>{node.icon}</div>
-            ),
-            props: {className: themeClassName}
-          }
-        }
-      }}>
+      <DocsLayout tree={source.getPageTree()} {...baseOptions()} tabs={tabs}>
         {children}
       </DocsLayout>
-    </div>
   );
 }
