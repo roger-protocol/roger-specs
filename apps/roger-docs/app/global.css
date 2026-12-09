@@ -25,6 +25,11 @@ html.contributing {
     --color-fd-primary: var(--contributing-color)
 }
 
+@theme inline {
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+}
+
 :root {
     --protocol-color: hsl(29, 100%, 75%);
     --contributing-color: hsl(40, 100%, 75%);
