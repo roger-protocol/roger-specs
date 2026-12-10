@@ -6,6 +6,13 @@ on:
       - main
     types:
       - closed
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tsconfig*.json'
+      - tsup.config.ts
+      - package.json
+      - package-lock.json
 
   workflow_dispatch:
     inputs:
