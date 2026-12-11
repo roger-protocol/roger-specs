@@ -1,0 +1,89 @@
+name: "Release Docs"
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+  workflow_dispatch:
+    inputs:
+      skip_main:
+        type: boolean
+        description: Skip main website release
+        default: false
+      skip_versioned:
+        type: boolean
+        description: Skip versioned website release
+        default: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DOCS_DOMAIN: ${{ secrets.DOCS_DOMAIN }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Fumadocs now uses the lastUpdated plugin which relies on the local git history
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Compute Major Version
+        run: |
+          MAJOR_VERSION=$(node -p "const v = require('./package.json').version.split('.')[0]; v === '0' ? '1' : v")
+          echo "MAJOR_VERSION=${MAJOR_VERSION}" >> "$GITHUB_ENV"
+
+      # Versioned website
+      - name: Build Versioned Website
+        if: inputs.skip_versioned != true
+        env:
+          NEXT_PUBLIC_SITE_URL: https://v${{ env.MAJOR_VERSION }}.${{ secrets.DOCS_DOMAIN }}
+        run: npm run docs:build
+
+      - name: Deploy Versioned Website
+        if: inputs.skip_versioned != true
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+            # Create the Cloudflare Project for the specific major version
+            PROJECT_NAME="roger-docs-v${{env.MAJOR_VERSION}}"
+            DOMAIN="v${{ env.MAJOR_VERSION }}.${{ secrets.DOCS_DOMAIN }}"
+
+            echo "Major Version: ${{ env.MAJOR_VERSION }}"
+            echo "Project Name: ${PROJECT_NAME}"
+            echo "Domain: ${DOMAIN}"
+
+            npx wrangler pages project create $PROJECT_NAME --production-branch=main || true
+
+            # Bind custom subdomain to the newly created project
+            curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${PROJECT_NAME}/domains" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d "{\"name\": \"${DOMAIN}\"}"
+
+            # Deploy to the specific major version project
+            npx wrangler pages deploy apps/roger-docs/out --project-name=$PROJECT_NAME
+
+      # Main Website
+      - name: Build Main Website
+        if: inputs.skip_main != true
+        env:
+          NEXT_PUBLIC_SITE_URL: https://${{ secrets.DOCS_DOMAIN }}
+        run: npm run docs:build
+
+      - name: Deploy Main Website
+        if: inputs.skip_main != true
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler pages deploy apps/roger-docs/out --project-name=roger-docs
