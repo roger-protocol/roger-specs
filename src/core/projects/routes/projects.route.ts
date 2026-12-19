@@ -48,6 +48,7 @@ apiRegistry.registerPath({
     200: createResponseObject("Successfully created the project", Project),
     400: InvalidRequestError,
     401: UnauthorizedError,
+    404: NotFoundError,
     422: createResponseObject(
       "The user has hit the max project limit. Possible error codes: `max_projects_exceeded`",
       ErrorResponse,

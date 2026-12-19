@@ -64,6 +64,10 @@ apiRegistry.registerPath({
     ),
     401: UnauthorizedError,
     403: ForbiddenError,
+    422: createResponseObject(
+      "The user has hit the max storage object limit. Possible error codes: `max_storage_objects_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });

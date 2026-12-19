@@ -71,6 +71,14 @@ apiRegistry.registerPath({
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    409: createResponseObject(
+      "A target with this name already exists in the environment. Possible error codes: `target_already_exists`",
+      ErrorResponse,
+    ),
+    422: createResponseObject(
+      "The project has hit the max target limit or the universe environment has hit the max place limit. Possible error codes: `max_targets_exceeded`, `max_places_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });

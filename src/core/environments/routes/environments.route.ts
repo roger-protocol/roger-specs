@@ -3,7 +3,7 @@ import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { EnvironmentsTag } from "../constants";
 import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import { Environment } from "../schemas/environment.schema";
-import { InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
+import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import z from "zod";
 import { EnvironmentId } from "../schemas/ids.schema";
 
@@ -37,6 +37,7 @@ apiRegistry.registerPath({
       "Successfully returned all of the environments",
       ListEnvironmentsRequestBody,
     ),
+    400: InvalidRequestError,
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
@@ -66,6 +67,10 @@ apiRegistry.registerPath({
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    422: createResponseObject(
+      "The project has hit the max environment limit. Possible error codes: `max_environments_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });

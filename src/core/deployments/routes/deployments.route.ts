@@ -76,6 +76,10 @@ apiRegistry.registerPath({
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    422: createResponseObject(
+      "The project has hit the max deployment limit or the universe environment manifest exceeds the max place limit. Possible error codes: `max_deployments_exceeded`, `max_places_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });

@@ -88,6 +88,10 @@ apiRegistry.registerPath({
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    422: createResponseObject(
+      "The project has hit the max credential limit. Possible error codes: `max_credentials_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });
