@@ -59,7 +59,7 @@ apiRegistry.registerPath({
   responses: {
     200: createResponseObject("Successfull linked the new storage object", StorageObject),
     400: createResponseObject(
-      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`",
+      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`, `insufficient_permissions`",
       ErrorResponse,
     ),
     401: UnauthorizedError,
@@ -125,7 +125,7 @@ apiRegistry.registerPath({
   responses: {
     200: createResponseObject("Successfully rotated the storage object", StorageObject),
     400: createResponseObject(
-      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`",
+      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`, `insufficient_permissions`",
       ErrorResponse,
     ),
     401: UnauthorizedError,
