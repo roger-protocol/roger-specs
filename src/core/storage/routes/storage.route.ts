@@ -14,7 +14,7 @@ apiRegistry.registerPath({
   path: "/storage",
   operationId: "listStorageObjects",
   summary: "List Storage Objects",
-  description: "Return a list of every storage objects linked to a user's account",
+  description: "Return a list of every storage objects linked to a user's workspace",
   tags: [StorageTag],
   security: [{ [OAuth2]: [] }],
   responses: {
@@ -47,7 +47,7 @@ apiRegistry.registerPath({
   path: "/storage",
   operationId: "createStorageObject",
   summary: "Create a Storage Object",
-  description: "Create a new storage object under your account",
+  description: "Create a new storage object under the current workspace",
   tags: [StorageTag],
   request: {
     body: {
@@ -150,7 +150,7 @@ apiRegistry.registerPath({
   operationId: "deleteStorageObject",
   summary: "Delete a Storage Object",
   description:
-    "Delete a storage object from your account. Note: It must not be used by any project before deletion",
+    "Delete a storage object from the current workspace. Note: It must not be used by any project before deletion",
   tags: [StorageTag],
   request: {
     params: DeleteStorageObjectURLParams,

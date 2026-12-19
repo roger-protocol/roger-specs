@@ -25,7 +25,7 @@ apiRegistry.registerPath({
   security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject(
-      "Successfully returned all of the account's projects",
+      "Successfully returned all of the workspace's projects",
       ListProjectsResponseBody,
     ),
     401: UnauthorizedError,
@@ -38,7 +38,7 @@ apiRegistry.registerPath({
   path: "/projects",
   operationId: "createProject",
   summary: "Create A Project",
-  description: "Create a new project under the user's account with the provided name",
+  description: "Create a new project under the current workspace with the provided name",
   tags: [ProjectTag],
   security: [{ [OAuth2]: [] }],
   request: {

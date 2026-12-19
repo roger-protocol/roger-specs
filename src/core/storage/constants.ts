@@ -4,8 +4,8 @@ import z from "zod";
 export const StorageTag = createTag("Storage", "All routes related to storage objects");
 
 export const StorageConfig = z.object({
-  maxStorageObjectsPerAccount: z.int().openapi({
-    description: "The maximum amount of storage objects an account can hold",
+  maxStorageObjectsPerWorkspace: z.int().openapi({
+    description: "The maximum amount of storage objects a workspace can hold",
     example: 3,
   }),
   minStorageNameLength: z.int().openapi({

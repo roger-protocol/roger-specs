@@ -5,9 +5,9 @@ import { Project } from "./schemas/project.schema";
 export const ProjectTag = createTag("Project", "Routes used to get/create/delete/update projects");
 
 export const ProjectsConfig = z.object({
-  maxProjectsPerAccount: z
+  maxProjectsPerWorkspace: z
     .number()
-    .openapi({ description: "The maximum number of projects an account can hold", example: 10 }),
+    .openapi({ description: "The maximum number of projects a workspace can hold", example: 10 }),
   minProjectNameLength: z
     .number()
     .openapi({ description: "The minimum length of a project name", example: 3 }),

@@ -31,7 +31,7 @@ import { DeploymentsConfig } from "@/core/deployments";
  *         .int()
  *         .positive()
  *         .openapi({
- *           description: "The maximum amount of tasks an account can schedule simultaneously",
+ *           description: "The maximum amount of tasks under a workspace that can be scheduled simultaneously",
  *           example: 3,
  *         }),
  *     })
