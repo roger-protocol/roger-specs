@@ -124,7 +124,10 @@ apiRegistry.registerPath({
   security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully rotated the storage object", StorageObject),
-    400: InvalidRequestError,
+    400: createResponseObject(
+      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`",
+      ErrorResponse,
+    ),
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
