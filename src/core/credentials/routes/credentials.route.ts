@@ -7,43 +7,11 @@ import { ApiKeyCredential, APIKeySecrets, Credential } from "../schemas/credenti
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import { CredentialId } from "../schemas/ids.schemas";
 
+// List Credentials
 export const ListCredentialsURLParams = z.object({
   projectId: ProjectId,
 });
 export const ListCredentialsResponseBody = z.array(Credential);
-
-export const CreateCredentialURLParams = z.object({
-  projectId: ProjectId,
-});
-const CreateCredentialBodyApiKey = ApiKeyCredential.pick({ name: true, kind: true })
-  .extend(APIKeySecrets.shape)
-  .openapi("APIKeyInfos", { title: "API Key" });
-export const CreateCredentialRequestBody = z
-  .discriminatedUnion("kind", [CreateCredentialBodyApiKey])
-  .openapi("CreateCredentialRequestBody");
-
-export const RenameCredentialURLParams = z.object({
-  projectId: ProjectId,
-  credentialId: CredentialId,
-});
-export const RenameCredentialBody = ApiKeyCredential.pick({ name: true });
-
-export const RotateCredentialURLParams = z.object({
-  projectId: ProjectId,
-  credentialId: CredentialId,
-});
-const RotateCredentialBodyApiKey = z
-  .object({ kind: z.literal("api-key") })
-  .extend(APIKeySecrets.shape)
-  .openapi("APIKeySecret", { title: "API Key" });
-export const RotateCredentialBody = z
-  .discriminatedUnion("kind", [RotateCredentialBodyApiKey])
-  .openapi("RotateCredentialRequestBody");
-
-export const DeleteCredentialURLParams = z.object({
-  projectId: ProjectId,
-  credentialId: CredentialId,
-});
 
 apiRegistry.registerPath({
   method: "get",
@@ -63,6 +31,17 @@ apiRegistry.registerPath({
     500: ServerError,
   },
 });
+
+// Create Credential
+export const CreateCredentialURLParams = z.object({
+  projectId: ProjectId,
+});
+const CreateCredentialBodyApiKey = ApiKeyCredential.pick({ name: true, kind: true })
+  .extend(APIKeySecrets.shape)
+  .openapi("APIKeyInfos", { title: "API Key" });
+export const CreateCredentialRequestBody = z
+  .discriminatedUnion("kind", [CreateCredentialBodyApiKey])
+  .openapi("CreateCredentialRequestBody");
 
 apiRegistry.registerPath({
   method: "post",
@@ -96,6 +75,13 @@ apiRegistry.registerPath({
   },
 });
 
+// Rename Credential
+export const RenameCredentialURLParams = z.object({
+  projectId: ProjectId,
+  credentialId: CredentialId,
+});
+export const RenameCredentialBody = ApiKeyCredential.pick({ name: true });
+
 apiRegistry.registerPath({
   method: "put",
   path: "/projects/{projectId}/credentials/{credentialId}",
@@ -117,6 +103,19 @@ apiRegistry.registerPath({
     500: ServerError,
   },
 });
+
+// Rotate Credential
+export const RotateCredentialURLParams = z.object({
+  projectId: ProjectId,
+  credentialId: CredentialId,
+});
+const RotateCredentialBodyApiKey = z
+  .object({ kind: z.literal("api-key") })
+  .extend(APIKeySecrets.shape)
+  .openapi("APIKeySecret", { title: "API Key" });
+export const RotateCredentialBody = z
+  .discriminatedUnion("kind", [RotateCredentialBodyApiKey])
+  .openapi("RotateCredentialRequestBody");
 
 apiRegistry.registerPath({
   method: "post",
@@ -141,6 +140,12 @@ apiRegistry.registerPath({
     404: NotFoundError,
     500: ServerError,
   },
+});
+
+// Delete Credential
+export const DeleteCredentialURLParams = z.object({
+  projectId: ProjectId,
+  credentialId: CredentialId,
 });
 
 apiRegistry.registerPath({
