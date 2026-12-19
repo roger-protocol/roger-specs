@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.4.0](https://github.com/roger-protocol/roger-specs/compare/v0.4.0-beta.1...v0.4.0) (2026-12-19)
+
 ## [0.4.0-beta.1](https://github.com/roger-protocol/roger-specs/compare/v0.4.0-beta.0...v0.4.0-beta.1) (2026-12-19)
 
 ### Features
