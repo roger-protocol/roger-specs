@@ -63,4 +63,4 @@ jobs:
           if [ "$SKIP_GITHUB" = "true" ]; then FLAGS="$FLAGS --no-github"; fi
           if [ "$SKIP_NPM" = "true" ]; then FLAGS="$FLAGS --no-npm"; fi
 
-          npx release-it --preRelease=beta --ci $FLAGS
+          npx release-it prerelease --preRelease=beta --ci $FLAGS
