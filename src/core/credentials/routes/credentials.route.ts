@@ -171,3 +171,28 @@ apiRegistry.registerPath({
     500: ServerError,
   },
 });
+
+// Introspect Credential
+export const IntrospectCredentialURLParams = z.object({
+  projectId: ProjectId,
+  credentialId: CredentialId,
+});
+
+apiRegistry.registerPath({
+  method: "post",
+  path: "/project/{projectId}/credentials/{credentialId}/introspect",
+  operationId: "introspectCredential",
+  summary: "Introspect Credential",
+  description: "Refresh the status and status message of the credential",
+  tags: [CredentialsTag],
+  request: { params: IntrospectCredentialURLParams },
+  security: [{ [OAuth2]: [] }],
+  responses: {
+    200: createResponseObject("Successfully introspected credential", Credential),
+    400: InvalidRequestError,
+    401: UnauthorizedError,
+    403: ForbiddenError,
+    404: NotFoundError,
+    500: ServerError,
+  },
+});
