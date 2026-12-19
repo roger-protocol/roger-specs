@@ -8,12 +8,17 @@ export const AuthTag = createTag(
   "Every endpoints related to user authentication and authorization",
 );
 
-export const BearerAuth = "bearerAuth";
-apiRegistry.registerComponent("securitySchemes", BearerAuth, {
-  type: "http",
-  scheme: "bearer",
-  bearerFormat: "JWT",
-  description: "Enter the access_token returned by /auth/token",
+export const OAuth2 = "OAuth2";
+apiRegistry.registerComponent("securitySchemes", OAuth2, {
+  type: "oauth2",
+  flows: {
+    authorizationCode: {
+      scopes: {},
+      authorizationUrl: "/_roger/v1/auth/oauth?provider=google",
+      tokenUrl: "/_roger/v1/auth/token",
+      refreshUrl: "/_roger/v1/auth/token",
+    },
+  },
 });
 
 export const UnauthorizedError = createResponseObject(

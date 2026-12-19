@@ -2,7 +2,7 @@ import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { DeploymentsTag } from "../constants";
 import z from "zod";
 import { ProjectId } from "@/core/projects";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import { Deployment } from "../schemas/deployment.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import { DeploymentId } from "../schemas/ids.schema";
@@ -22,7 +22,7 @@ apiRegistry.registerPath({
   description: "Return an array of every deployments in a project",
   tags: [DeploymentsTag],
   request: { params: ListDeploymentsURLParams },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully returned deployments", ListDeploymentsResponseBody),
     400: InvalidRequestError,
@@ -69,13 +69,17 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: CreateDeploymentRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully created deployment", Deployment),
     400: InvalidRequestError,
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    422: createResponseObject(
+      "The project has hit the max deployment limit or the universe environment manifest exceeds the max place limit. Possible error codes: `max_deployments_exceeded`, `max_places_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });
@@ -94,7 +98,7 @@ apiRegistry.registerPath({
   description: "Deploy a staged/inactive deployment",
   tags: [DeploymentsTag],
   request: { params: DeployDeploymentURLParams },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deployed deployment", Deployment),
     400: InvalidRequestError,
@@ -124,7 +128,7 @@ apiRegistry.registerPath({
     "Delete an existing deployment. Note: The deployment must not be active before deletion",
   tags: [DeploymentsTag],
   request: { params: DeleteDeploymentURLParams },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deleted deployment", Deployment),
     400: InvalidRequestError,

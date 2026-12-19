@@ -1,6 +1,6 @@
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { StorageTag } from "../constants";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import z from "zod";
 import { S3Credentials, S3StorageObject, StorageObject } from "../schemas/storage.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
@@ -14,9 +14,9 @@ apiRegistry.registerPath({
   path: "/storage",
   operationId: "listStorageObjects",
   summary: "List Storage Objects",
-  description: "Return a list of every storage objects linked to a user's account",
+  description: "Return a list of every storage objects linked to a user's workspace",
   tags: [StorageTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject(
       "Successfully returned storage objects",
@@ -47,7 +47,7 @@ apiRegistry.registerPath({
   path: "/storage",
   operationId: "createStorageObject",
   summary: "Create a Storage Object",
-  description: "Create a new storage object under your account",
+  description: "Create a new storage object under the current workspace",
   tags: [StorageTag],
   request: {
     body: {
@@ -55,15 +55,19 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: LinkStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfull linked the new storage object", StorageObject),
     400: createResponseObject(
-      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`",
+      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`, `insufficient_permissions`",
       ErrorResponse,
     ),
     401: UnauthorizedError,
     403: ForbiddenError,
+    422: createResponseObject(
+      "The user has hit the max storage object limit. Possible error codes: `max_storage_objects_exceeded`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });
@@ -88,7 +92,7 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: RenameStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully renamed the storage object", StorageObject),
     400: InvalidRequestError,
@@ -121,10 +125,13 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: RotateStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully rotated the storage object", StorageObject),
-    400: InvalidRequestError,
+    400: createResponseObject(
+      "Invalid request or invalid credentials. Possible error codes: `invalid_request`, `invalid_credentials`, `insufficient_permissions`",
+      ErrorResponse,
+    ),
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
@@ -143,12 +150,12 @@ apiRegistry.registerPath({
   operationId: "deleteStorageObject",
   summary: "Delete a Storage Object",
   description:
-    "Delete a storage object from your account. Note: It must not be used by any project before deletion",
+    "Delete a storage object from the current workspace. Note: It must not be used by any project before deletion",
   tags: [StorageTag],
   request: {
     params: DeleteStorageObjectURLParams,
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deleted the storage object", StorageObject),
     400: InvalidRequestError,
@@ -159,6 +166,31 @@ apiRegistry.registerPath({
       "The target storage object is still used in one or more project. Possible error codes: `storage_in_use`",
       ErrorResponse,
     ),
+    500: ServerError,
+  },
+});
+
+// Introspect Storage Object
+export const IntrospectStorageObjectURLParams = z.object({
+  storageId: StorageId,
+});
+apiRegistry.registerPath({
+  method: "post",
+  path: "/storage/{storageId}/introspect",
+  operationId: "introspectStorageObject",
+  summary: "Introspect Storage Object",
+  description: "Refresh the storage object status and status message",
+  tags: [StorageTag],
+  request: {
+    params: IntrospectStorageObjectURLParams,
+  },
+  security: [{ [OAuth2]: [] }],
+  responses: {
+    200: createResponseObject("Successfully introspected the storage object", StorageObject),
+    400: InvalidRequestError,
+    401: UnauthorizedError,
+    403: ForbiddenError,
+    404: NotFoundError,
     500: ServerError,
   },
 });

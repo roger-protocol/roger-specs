@@ -1,5 +1,5 @@
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "../constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "../constants";
 import { UserSession } from "../schemas/session.schema";
 import z from "zod";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
@@ -20,7 +20,7 @@ apiRegistry.registerPath({
   summary: "List Active Sessions",
   description: "Get informations about every sessions associated to the authenticated user",
   tags: [SessionsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject(
       "The request succeeded and returned all active sessions",
@@ -44,7 +44,7 @@ apiRegistry.registerPath({
   summary: "Revoke a Session",
   description: "Revoke a session based on it's ID (need to be authenticated)",
   tags: [SessionsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: {
     params: RevokeSessionURLParams,
   },
@@ -68,7 +68,7 @@ apiRegistry.registerPath({
   description:
     "Revoke every active session associated with the authenticated user, excluding the session that made the request",
   tags: [SessionsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     204: {
       description: "Successfully revoked sessions",

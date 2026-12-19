@@ -1,6 +1,6 @@
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { ProjectTag } from "../constants";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import z from "zod";
 import { Project } from "../schemas/project.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
@@ -22,10 +22,10 @@ apiRegistry.registerPath({
   summary: "List Projects",
   description: "Returns an array containing all of the project of an account",
   tags: [ProjectTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject(
-      "Successfully returned all of the account's projects",
+      "Successfully returned all of the workspace's projects",
       ListProjectsResponseBody,
     ),
     401: UnauthorizedError,
@@ -38,9 +38,9 @@ apiRegistry.registerPath({
   path: "/projects",
   operationId: "createProject",
   summary: "Create A Project",
-  description: "Create a new project under the user's account with the provided name",
+  description: "Create a new project under the current workspace with the provided name",
   tags: [ProjectTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: {
     body: { required: true, content: { "application/json": { schema: CreateProjectBody } } },
   },
@@ -48,6 +48,7 @@ apiRegistry.registerPath({
     200: createResponseObject("Successfully created the project", Project),
     400: InvalidRequestError,
     401: UnauthorizedError,
+    404: NotFoundError,
     422: createResponseObject(
       "The user has hit the max project limit. Possible error codes: `max_projects_exceeded`",
       ErrorResponse,
@@ -63,7 +64,7 @@ apiRegistry.registerPath({
   summary: "Rename a Project",
   description: "Update the name of a project",
   tags: [ProjectTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: {
     body: {
       required: true,
@@ -88,7 +89,7 @@ apiRegistry.registerPath({
   summary: "Delete a Project",
   description: "Delete a project permanently",
   tags: [ProjectTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: {
     params: DeleteProjectURLParams,
   },

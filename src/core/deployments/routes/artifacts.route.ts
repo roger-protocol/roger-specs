@@ -1,8 +1,8 @@
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import z from "zod";
 import { ProjectId } from "../../projects/schemas/ids.schemas";
-import { InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
+import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import { DeploymentsTag } from "../constants";
 
 export const UploadArtifactURLParams = z.object({
@@ -33,13 +33,17 @@ apiRegistry.registerPath({
     params: UploadArtifactURLParams,
     body: { required: true, content: { "application/octet-stream": { schema: Artifact } } },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully uploaded file", UploadArtifactResponseBody),
     400: InvalidRequestError,
     401: UnauthorizedError,
     403: ForbiddenError,
     404: NotFoundError,
+    413: createResponseObject(
+      "The uploaded artifact exceeds the maximum allowed file size. Possible error codes: `file_too_large`",
+      ErrorResponse,
+    ),
     500: ServerError,
   },
 });
