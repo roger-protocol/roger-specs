@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0-beta.1](https://github.com/roger-protocol/roger-specs/compare/v0.4.0-beta.0...v0.4.0-beta.1) (2026-12-19)
+
+### Features
+
+* add an introspection route for storage objects ([d035fad](https://github.com/roger-protocol/roger-specs/commit/d035fad842ef1af8bac4eb01e7eefed8dfa0cfef))
+* add introspection route for credentials ([f6683cf](https://github.com/roger-protocol/roger-specs/commit/f6683cff77ca96d767da992d814b2086a94eabfb))
+
 ## [0.4.0-beta.0](https://github.com/roger-protocol/roger-specs/compare/v0.3.0...v0.4.0-beta.0) (2026-12-19)
 
 ### Features
