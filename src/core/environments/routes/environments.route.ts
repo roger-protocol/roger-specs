@@ -1,7 +1,7 @@
 import { ProjectId } from "@/core/projects";
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { EnvironmentsTag } from "../constants";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import { Environment } from "../schemas/environment.schema";
 import { InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import z from "zod";
@@ -30,7 +30,7 @@ apiRegistry.registerPath({
   summary: "List Environments",
   description: "List every environments in a given project",
   tags: [EnvironmentsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: { params: ListEnvironmentsURLParams },
   responses: {
     200: createResponseObject(
@@ -52,7 +52,7 @@ apiRegistry.registerPath({
   description:
     "Create a new environment under the specified project. You must pass a universe id to link the environment to an existing universe for now since Roblox doesn't allow universe creation using API keys yet. Note: The environment name is immutable and must be in lowercase.",
   tags: [EnvironmentsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: {
     params: CreateEnvironmentURLParams,
     body: {
@@ -78,7 +78,7 @@ apiRegistry.registerPath({
   description:
     "Delete an environment with it's environment id. Every deployment including this environment will not be able to promote to it even if re-created.",
   tags: [EnvironmentsTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   request: { params: DeleteEnvironmentURLParams },
   responses: {
     200: createResponseObject("Successfully deleted the environment", Environment),

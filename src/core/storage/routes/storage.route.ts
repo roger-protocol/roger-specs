@@ -1,6 +1,6 @@
 import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { StorageTag } from "../constants";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import z from "zod";
 import { S3Credentials, S3StorageObject, StorageObject } from "../schemas/storage.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
@@ -16,7 +16,7 @@ apiRegistry.registerPath({
   summary: "List Storage Objects",
   description: "Return a list of every storage objects linked to a user's account",
   tags: [StorageTag],
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject(
       "Successfully returned storage objects",
@@ -55,7 +55,7 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: LinkStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfull linked the new storage object", StorageObject),
     400: createResponseObject(
@@ -88,7 +88,7 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: RenameStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully renamed the storage object", StorageObject),
     400: InvalidRequestError,
@@ -121,7 +121,7 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: RotateStorageObjectRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully rotated the storage object", StorageObject),
     400: InvalidRequestError,
@@ -148,7 +148,7 @@ apiRegistry.registerPath({
   request: {
     params: DeleteStorageObjectURLParams,
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deleted the storage object", StorageObject),
     400: InvalidRequestError,

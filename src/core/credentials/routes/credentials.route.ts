@@ -2,7 +2,7 @@ import { apiRegistry, createResponseObject } from "@/shared/openapi";
 import { CredentialsTag } from "../constants";
 import z from "zod";
 import { ProjectId } from "@/core/projects";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import { ApiKeyCredential, APIKeySecrets, Credential } from "../schemas/credential.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 import { CredentialId } from "../schemas/ids.schemas";
@@ -53,7 +53,7 @@ apiRegistry.registerPath({
   description: "List every credentials linked to one project",
   tags: [CredentialsTag],
   request: { params: ListCredentialsURLParams },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully listed credentials", ListCredentialsResponseBody),
     400: InvalidRequestError,
@@ -78,7 +78,7 @@ apiRegistry.registerPath({
       content: { "application/json": { schema: CreateCredentialRequestBody } },
     },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully created credential", Credential),
     400: InvalidRequestError,
@@ -100,7 +100,7 @@ apiRegistry.registerPath({
     params: RenameCredentialURLParams,
     body: { required: true, content: { "application/json": { schema: RenameCredentialBody } } },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully renamed credential", Credential),
     400: InvalidRequestError,
@@ -122,7 +122,7 @@ apiRegistry.registerPath({
     params: RotateCredentialURLParams,
     body: { required: true, content: { "application/json": { schema: RotateCredentialBody } } },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully rotated credential", Credential),
     400: InvalidRequestError,
@@ -142,7 +142,7 @@ apiRegistry.registerPath({
     "Delete a credential from a project. Note: The credential must not be linked to any active environments before deleting",
   tags: [CredentialsTag],
   request: { params: DeleteCredentialURLParams },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deleted credential", Credential),
     400: InvalidRequestError,

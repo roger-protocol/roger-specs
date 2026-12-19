@@ -3,7 +3,7 @@ import { TargetsTag } from "../constants";
 import z from "zod";
 import { ProjectId } from "@/core/projects";
 import { EnvironmentId } from "@/core/environments";
-import { BearerAuth, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
+import { OAuth2, ForbiddenError, UnauthorizedError } from "@/core/auth/constants";
 import { PlaceTarget, Target } from "../schemas/target.schema";
 import { ErrorResponse, InvalidRequestError, NotFoundError, ServerError } from "@/shared/errors";
 
@@ -42,7 +42,7 @@ apiRegistry.registerPath({
   request: {
     params: ListTargetsURLParams,
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully retrieved targets", ListTargetsResponseBody),
     400: InvalidRequestError,
@@ -64,7 +64,7 @@ apiRegistry.registerPath({
     params: CreateTargetURLParams,
     body: { required: true, content: { "application/json": { schema: CreateTargetBody } } },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully created target", Target),
     400: InvalidRequestError,
@@ -86,7 +86,7 @@ apiRegistry.registerPath({
     params: EditTargetURLParams,
     body: { required: true, content: { "application/json": { schema: EditTargetBody } } },
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully edited target", Target),
     400: InvalidRequestError,
@@ -108,7 +108,7 @@ apiRegistry.registerPath({
   request: {
     params: DeleteTargetURLParams,
   },
-  security: [{ [BearerAuth]: [] }],
+  security: [{ [OAuth2]: [] }],
   responses: {
     200: createResponseObject("Successfully deleted target", Target),
     400: InvalidRequestError,
