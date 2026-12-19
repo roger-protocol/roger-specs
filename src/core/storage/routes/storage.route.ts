@@ -169,3 +169,28 @@ apiRegistry.registerPath({
     500: ServerError,
   },
 });
+
+// Introspect Storage Object
+export const IntrospectStorageObjectURLParams = z.object({
+  storageId: StorageId,
+});
+apiRegistry.registerPath({
+  method: "post",
+  path: "/storage/{storageId}/introspect",
+  operationId: "introspectStorageObject",
+  summary: "Introspect Storage Object",
+  description: "Refresh the storage object status and status message",
+  tags: [StorageTag],
+  request: {
+    params: IntrospectStorageObjectURLParams,
+  },
+  security: [{ [OAuth2]: [] }],
+  responses: {
+    200: createResponseObject("Successfully introspected the storage object", StorageObject),
+    400: InvalidRequestError,
+    401: UnauthorizedError,
+    403: ForbiddenError,
+    404: NotFoundError,
+    500: ServerError,
+  },
+});
